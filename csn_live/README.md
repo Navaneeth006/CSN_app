@@ -48,7 +48,7 @@ See `docs/RUN_ON_MAC.md`. It covers how to move the code to a Mac, install Xcode
 | `lib/csn_firebase_options.dart` | Build-time Firebase client configuration; empty until the owner supplies project IDs |
 | `firebase/` | Production Firestore and Storage access rules |
 | `scripts/` | Android release build and one-time Firebase role assignment |
-| `docs/` | Store checklist, listing draft, privacy-policy template, and Mac/iPhone run guide |
+| `docs/` | Store checklist, listing draft, privacy-policy template, Mac/iPhone run guide, and iOS signing handoff |
 | `THIRD_PARTY_NOTICES.md` | Media-library licenses and release-notice steps |
 | `android/`, `ios/` | Platform code, permissions, recording support, and store identifiers |
 

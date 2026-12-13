@@ -161,7 +161,7 @@ TestFlight lets other people test without a cable. It needs the paid Apple Devel
 4. Upload the `.ipa` with **Transporter** (free in the App Store) to App Store Connect.
 5. Add testers in App Store Connect → **TestFlight**.
 
-You can also build the `.ipa` on GitHub, without a Mac. Push the code to GitHub (Part 1, Way A), then add the four secrets in `.github/workflows/ios-ipa.yml` and run the workflow. `dist/README.md` lists the secrets.
+You can also build the `.ipa` on GitHub, without a Mac. Push the code to GitHub (Part 1, Way A), then add the four secrets in `.github/workflows/ios-ipa.yml` and run the workflow. `docs/IOS_BUILD_HANDOFF.md` gives the exact Apple clicks for the certificate, the profile and the secrets.
 
 ---
 
