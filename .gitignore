@@ -1,0 +1,8 @@
+# Large test artifacts — GitHub rejects files over 100 MB
+*.apk
+*.aab
+*.zip
+
+# Firebase CLI local cache and logs
+.firebase/
+firebase-debug.log*
