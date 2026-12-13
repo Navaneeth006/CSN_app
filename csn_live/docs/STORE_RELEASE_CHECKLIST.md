@@ -32,7 +32,7 @@ The player uses LibVLC, so these links work: RTSP, RTSPS, RTMP, RTMPS, and HTTP/
 ## Apple App Store
 
 - On a Mac, run CocoaPods, open the Xcode workspace, select the `com.csnlive.app` bundle ID, add the owner's Apple signing team, and build a signed archive for TestFlight/App Store Connect.
-- Test scanner, local-network RTSP playback, camera video recording, overlay frame capture/composition, gallery save, app background behavior, and recording interruption on actual iPhone/iPad hardware.
+- Test scanner, local-network RTSP playback, camera video recording, overlay frame capture/composition, gallery save, app background behavior, and recording interruption on actual iPhone/iPad hardware. Use `docs/DEVICE_TEST_PLAN.md`.
 - Supply App Store Connect privacy details, a public privacy policy, support URL, app description, screenshots, age rating, and reviewer account instructions.
 - Accounts are staff-created outside the app; if in-app account creation is introduced, add in-app account deletion before release as required by Apple's review rules.
 - Verify the visible recording indicator and that the app explains when camera video is being recorded.
@@ -74,9 +74,9 @@ iPhone (Windows cannot build or sign iOS files):
 
 ### C. Apple App Store, step by step
 
-**GitHub Actions route (no Mac needed):** the workflow `.github/workflows/ios-ipa.yml` builds and signs the `.ipa` on a macOS runner. It already passes `firebase_defines.json`, so the iOS build gets the Firebase settings. To run it, you need a repository that contains this project, then five repository secrets: `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `APPLE_TEAM_ID` (all four from the paid Apple Developer account), and nothing else. Then open Actions > iOS signed IPA > Run workflow. The signed file appears under the run's Artifacts.
+**GitHub Actions route (no Mac needed):** the workflow `.github/workflows/ios-ipa.yml` builds and signs the `.ipa` on a macOS runner. It already passes `firebase_defines.json`, so the iOS build gets the Firebase settings. The project is now in its own repository: `https://github.com/Navaneeth006/CSN_app`. Add four repository secrets: `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROVISIONING_PROFILE_BASE64`, `APPLE_TEAM_ID` (all from the paid Apple Developer account). Then open Actions > iOS signed IPA > Run workflow. The signed file appears under the run's Artifacts. Exact Apple clicks: `docs/IOS_BUILD_HANDOFF.md`.
 
-I cannot run it for you: it needs the Apple account, the signing files, and a repository push. The current folder is inside a different Git repository (`FSD_LAB_10`), so push it to its own repository first.
+The unsigned compile check `.github/workflows/ios-build-check.yml` needs no Apple account. Run it first. Device tests are in `docs/DEVICE_TEST_PLAN.md`.
 
 1. Enroll in the Apple Developer Program (yearly fee). As organization it needs a D-U-N-S number; as individual it needs only an ID.
 2. On a Mac: install Xcode, open `ios/Runner.xcworkspace`, set the Runner team to the client's team, and keep bundle ID `com.csnlive.app` (or a new one the client owns).
