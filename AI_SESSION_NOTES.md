@@ -147,10 +147,39 @@ Notes learned the hard way:
 6. Change the three default passwords, and remove the password card from the Account screen.
 7. Join the Apple Developer Program (and Google Play), then follow `IOS_BUILD_HANDOFF.md` and `STORE_RELEASE_CHECKLIST.md`.
 
-## 9. Do not do
+## 9. Working on the Mac with Freebuff
+
+A new chat has no memory of the old chat. Give it the folder and say: "Read `START_HERE.md` and `AI_SESSION_NOTES.md`, then continue." The two files carry the whole state.
+
+What that session can do by itself:
+
+- Clone the repo, run `flutter pub get`, `pod install`, `flutter analyze`, and both builds.
+- Set the signing team and bundle ID in the Xcode project files.
+- Read and fix Dart errors, and edit the docs.
+- Build an unsigned iOS app, and run the app on a connected iPhone with a free Apple ID, once the signing is in place.
+
+What it needs from the person, because it is a person's secret or a physical act:
+
+- The Apple ID password and the two-factor code, typed into Xcode. Never send these in chat.
+- The Mac login password for the Keychain prompt, and "Always Allow" on the codesign prompt.
+- The iPhone connected, unlocked, trusted, with Developer Mode on.
+- The camera on the same Wi-Fi, and its stream link.
+- Its own eyes: the AI cannot see the phone screen. It reads Terminal text only.
+
+What it cannot do:
+
+- Sign for TestFlight or the App Store without the paid Apple Developer Program and the team certificate.
+- Approve the Xcode licence, download Xcode, or click GUI dialogs for you at the first start.
+- Push to GitHub without a login on that Mac.
+- Test the camera, the QR scan or the recording. A simulator has no camera.
+
+Expected first run on a new Mac: Xcode download 40 GB and one to three hours. `pod install` may take ten minutes the first time, because it downloads the video library. The first `flutter run` on the iPhone takes about five to fifteen minutes.
+
+## 10. Do not do
 
 - Do not commit or send a `.jks`, `.p12`, `.mobileprovision`, service-account JSON, or any password.
 - Do not upload the debug-signed APK to Play Console. It will be rejected.
 - Do not use the Xcode Run button for testing Firebase. Use `flutter run` with the dart defines.
 - Do not promise iOS background recording. iOS suspends apps; test it on a real phone first.
 - Do not test the camera or QR in the Mac simulator. It has no camera.
+- Do not save the Apple ID password on a friend's Mac. Sign out of Xcode when you finish.
