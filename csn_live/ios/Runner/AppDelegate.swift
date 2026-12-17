@@ -14,7 +14,7 @@ import WebKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RtspStreamerNativePlayer")
+    guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RtspStreamerNativePlayer") else { return }
     registrar.register(
       RtspStreamerPlayerFactory(messenger: registrar.messenger()),
       withId: "csn_live/native_player"
