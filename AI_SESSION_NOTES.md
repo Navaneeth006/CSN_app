@@ -2,7 +2,7 @@
 
 Hand this file to any new AI session. It is the written record of everything done on this project, so no one has to explain it again.
 
-Last update: 13 December 2026.
+Last update: 17 December 2026.
 
 ---
 
@@ -23,7 +23,7 @@ Last update: 13 December 2026.
 | Seed data | 2 clubs, 3 events in Firestore. |
 | Android release APK | Built, signed with the Android debug key, copied to `dist/csn_live_firebase_test.apk` (about 96 MB). |
 | `flutter analyze` | No issues. |
-| iOS build | **Never built.** No `.ipa`, no certificate, no profile. |
+| iOS compile | **Passes.** GitHub `iOS build check` run 49996608885 (17 Dec 2026) built the app without signing. No signed `.ipa` yet: needs the Apple team. |
 | Real device test | **Never run.** No phone has installed the app. |
 | Git | Pushed to `https://github.com/Navaneeth006/CSN_app.git`, branch `main`. |
 | Store upload | **Not done.** Needs owner accounts, upload key, privacy policy URL. |
@@ -79,7 +79,19 @@ Firebase CLI login used: `2211navi2211@gmail.com`. Token at `C:\Users\2211n\.con
 - `csn_live/ios/Runner/Info.plist` has the camera, photo library and local network permission texts, plus the http-in-webview exception for OBS overlays.
 - There is **no** `GoogleService-Info.plist`. It is not needed: `lib/csn_firebase_options.dart` builds the options from the dart defines.
 
-### 4.4 Docs written
+### 4.4 iOS compile check: the three fixes (17 Dec 2026)
+
+Earlier runs failed. I ran the check through the GitHub API and read the logs. Three real bugs were fixed:
+
+1. `ios/Flutter/Debug.xcconfig` and `Release.xcconfig` did not include `Pods-Runner.debug.xcconfig` / `Pods-Runner.release.xcconfig`. Without them the MobileVLCKit pod is not linked. Fixed.
+2. `ios/Runner/AppDelegate.swift`: `pluginRegistry.registrar(forPlugin:)` returns an optional in Flutter 3.44. Added `guard let registrar = ... else { return }`.
+3. Commits: `4ca2b37` (xcconfig) and `4e2f9bb` (AppDelegate). The push of `4e2f9bb` ran the check: **success**, job 154112702670, 17 Dec 2026 07:08 UTC.
+
+To read a failing run log: use the GitHub app tools, `GITHUB_DOWNLOAD_WORKFLOW_RUN_LOGS` gives a signed zip link; fetch it with `curl` in the terminal, unzip, and read `Compile iOS without signing/6_Build the app without signing.txt`. The job log preview cuts the start, not the error at the end.
+
+Note: the build prints a warning that the plugins are Swift Packages while the project still uses CocoaPods. That is expected here. The Podfile is kept for MobileVLCKit. The build works.
+
+### 4.5 Docs written
 
 - `csn_live/docs/RUN_ON_MAC.md` — Mac and iPhone run guide.
 - `csn_live/docs/IOS_BUILD_HANDOFF.md` — Apple certificate, profile and GitHub secrets, click by click.
@@ -88,7 +100,7 @@ Firebase CLI login used: `2211navi2211@gmail.com`. Token at `C:\Users\2211n\.con
 - `csn_live/docs/STORE_LISTING_DRAFT.md`, `csn_live/docs/PRIVACY_POLICY_TEMPLATE.md`.
 - `csn_live/scripts/package-source.ps1` — makes both source zips without build folders.
 
-### 4.5 Git
+### 4.6 Git
 
 The project folder used to sit inside the unrelated repository `FSD_LAB_10`, whose root was the Windows user folder. It now has its own repository:
 
@@ -140,9 +152,9 @@ Notes learned the hard way:
 ## 8. Next steps, in order
 
 1. Read `START_HERE.md` and `csn_live/docs/RUN_ON_MAC.md`.
-2. On the Mac: install Xcode, Flutter, CocoaPods, clone the repo.
-3. Run the **iOS build check** workflow on GitHub. It needs no Apple account. Fix any red step.
-4. Set the signing team in Xcode, then `flutter run --dart-define-from-file=firebase_defines.json` on an iPhone.
+2. The unsigned **iOS build check** already passes (17 Dec 2026). No need to run it again unless the code changes.
+3. On the Mac: install Xcode, Flutter, CocoaPods, clone the repo.
+4. Set the signing team in Xcode, then `flutter run --dart-define-from-file=firebase_defines.json` on an iPhone. Firebase is already connected through `firebase_defines.json`; no other Firebase step is needed.
 5. Run the tests in `csn_live/docs/DEVICE_TEST_PLAN.md`. Send me every failure.
 6. Change the three default passwords, and remove the password card from the Account screen.
 7. Join the Apple Developer Program (and Google Play), then follow `IOS_BUILD_HANDOFF.md` and `STORE_RELEASE_CHECKLIST.md`.

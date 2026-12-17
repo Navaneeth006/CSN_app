@@ -39,7 +39,7 @@ Use `flutter run`, not the Xcode Run button. Xcode Run skips `firebase_defines.j
 
 ## What is not done yet
 
-- The iOS app has **never been built**. No `.ipa` exists.
+- The iOS app **compiles without signing** on GitHub Actions (`iOS build check`, run 49996608885, 17 Dec 2026). No **signed** `.ipa` exists yet. That needs the Apple team.
 - The app has **never run on a real iPhone or Android phone**. The UI, the delete actions and the recording flow are untested on a device.
 - No store upload has happened. No upload key, no Apple team, no privacy policy URL.
 - Crash reports (Crashlytics) are not added.
